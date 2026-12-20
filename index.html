@@ -607,21 +607,21 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
 
 <script>
 /* ---------- CONFIG: edit these ---------- */
-const CONFIG = { email: 'scc@gmail.com' };
+const CONFIG = { email: 'scc@example.com' };
 
 /* ---------- Content data (placeholders; replace with real people) ---------- */
 const MENTORS = [
-  {n:'Dr. Anitha Raghavan', r:'Faculty Advisor', b:'Department of Electronics and Communication. Guides the club\u2019s academic direction.'},
-  {n:'Prof. Karthik Nambiar', r:'Faculty Mentor, VLSI', b:'Teaches digital design and mentors student projects.'},
-  {n:'Mr. Suresh Iyer', r:'Industry Mentor', b:'Practising design engineer who reviews club projects and talks.'}
+  {n:'Kartheek K', r:'Faculty Coordinator', b:'Guides the club\u2019s activities and academic direction.'},
+  {n:'Jaysyam', r:'Faculty Treasurer', b:'Oversees the club\u2019s finances and resources.'}
 ];
 const BOARD = [
-  {n:'Aarav Menon', r:'President', b:'Leads club strategy and partnerships.'},
-  {n:'Ishita Rao', r:'Vice President', b:'Runs day-to-day operations and member experience.'},
-  {n:'Rohan Shetty', r:'General Secretary', b:'Coordinates events, schedules and communication.'},
-  {n:'Ananya Bhat', r:'Technical Head', b:'Owns the learning paths and project tracks.'},
-  {n:'Kabir Nair', r:'Design & Outreach Head', b:'Shapes the visual identity and social presence.'},
-  {n:'Diya Kulkarni', r:'Treasurer', b:'Manages budgets, sponsorships and resources.'}
+  {n:'Chetan', r:'President & Analog Lead', b:'3rd year'},
+  {n:'Thrishanth', r:'Vice President', b:'2nd year'},
+  {n:'Bhavana', r:'Student Treasurer', b:'2nd year'},
+  {n:'Jahnavi', r:'Vice Social Head', b:''},
+  {n:'Lokesh', r:'Vice Analog Lead', b:'3rd year'},
+  {n:'Thanmayee', r:'Digital Lead', b:'3rd year'},
+  {n:'Rahul', r:'Vice Digital Lead', b:'2nd year'}
 ];
 const ALUMNI = [
   {n:'Neha Pai', y:'Batch of 2022', w:'RTL Design Engineer', q:'SCC is where I wrote my first Verilog. The study circles made the jump to industry far less scary.'},
@@ -650,7 +650,7 @@ function personCard(p, i){
       <div class="avatar" aria-hidden="true">${initials(p.n)}</div>
       <h4>${p.n}</h4>
       <div class="role">${p.r}</div>
-      <p class="bio">${p.b}</p>
+      ${p.b ? `<p class="bio">${p.b}</p>` : ''}
       <div class="socials">
         <a href="#" aria-label="${p.n} on LinkedIn">${icon('i-in')}</a>
         <a href="#" aria-label="${p.n} on GitHub">${icon('i-gh')}</a>
