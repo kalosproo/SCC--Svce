@@ -185,17 +185,6 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem);margin:20px 0 18px}
 @media(max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.team-grid{grid-template-columns:1fr}}
 
-/* alumni */
-.alumni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.acard .core{padding:24px}
-.acard .head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.acard .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(8,164,136,.12);border:1px solid rgba(8,164,136,.5);color:#2fe0bd;font-weight:600;flex:none}
-.acard h4{font-size:1.02rem}
-.acard small{color:var(--muted);font-size:12px;letter-spacing:.06em}
-.acard .where{font-size:13.5px;color:var(--lime);font-weight:500;margin-bottom:10px}
-.acard q{display:block;font-size:14px;quotes:none;color:var(--body)}
-@media(max-width:1000px){.alumni-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.alumni-grid{grid-template-columns:1fr}}
 
 /* events */
 .events{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -305,7 +294,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
       <li><a href="#about" data-spy="about">About</a></li>
       <li><a href="#domains" data-spy="domains">Domains</a></li>
       <li><a href="#team" data-spy="team">Team</a></li>
-      <li><a href="#alumni" data-spy="alumni">Alumni</a></li>
       <li><a href="#events" data-spy="events">Events</a></li>
       <li><a href="#contact" data-spy="contact">Contact</a></li>
     </ul>
@@ -317,7 +305,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
     <a class="m-link" href="#about" style="transition-delay:.1s">About</a>
     <a class="m-link" href="#domains" style="transition-delay:.15s">Domains</a>
     <a class="m-link" href="#team" style="transition-delay:.2s">Team</a>
-    <a class="m-link" href="#alumni" style="transition-delay:.25s">Alumni</a>
     <a class="m-link" href="#events" style="transition-delay:.3s">Events</a>
     <a class="m-link" href="#contact" style="transition-delay:.35s">Contact</a>
     <a class="btn btn-primary m-link-btn" href="#contact">Join SCC <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
@@ -331,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow reveal"><i></i>Semiconductor Club &middot; SVCE-Tirupati</span>
-      <h1 class="reveal" style="--d:.08s">India&rsquo;s First <span class="hl">Chip Design</span> College Club</h1>
+      <h1 class="reveal" style="--d:.08s">Where Students Become <span class="hl">Chip Designers</span></h1>
       <p class="lead reveal" style="--d:.16s">We are a community of students at Sri Venkateswara College of Engineering who design, verify and ship silicon. From RTL to layout, we learn by building real chips together.</p>
       <div class="hero-cta reveal" style="--d:.24s">
         <a href="#contact" class="btn btn-primary">Join the club <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
@@ -341,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
         <div class="stat"><b data-count="150">0</b><span>Members</span></div>
         <div class="stat"><b data-count="9">0</b><span>Domains</span></div>
         <div class="stat"><b data-count="40">0</b><span>Workshops</span></div>
-        <div class="stat"><b data-count="25">0</b><span>Alumni in industry</span></div>
+        <div class="stat"><b data-count="25">0</b><span>Projects built</span></div>
       </div>
     </div>
     <div class="chip-art reveal" style="--d:.2s" aria-hidden="true">
@@ -368,7 +355,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
       <span class="eyebrow reveal">About us</span>
       <h2 class="reveal" style="--d:.06s">A club that treats <span class="hl">silicon</span> as a team sport</h2>
       <p class="reveal" style="--d:.12s">SCC, the Semiconductor Club of Sri Venkateswara College of Engineering, is a student-run community for anyone curious about how chips are imagined, designed and built. We started with a handful of VLSI enthusiasts and a shared wish: make chip design approachable for undergraduates.</p>
-      <p class="reveal" style="--d:.18s"><strong>We learn by doing.</strong> Weekly study circles, hands-on workshops with industry-standard flows, and student-led projects take members from logic gates to full design flows, with mentors from faculty and alumni guiding each step.</p>
+      <p class="reveal" style="--d:.18s"><strong>We learn by doing.</strong> Weekly study circles, hands-on workshops with industry-standard flows, and student-led projects take members from logic gates to full design flows, with mentors from faculty and industry guiding each step.</p>
       <p class="reveal" style="--d:.24s">Whether you code in Verilog, love analog circuits, design posters or run events, there is a place for you here.</p>
     </div>
     <div class="about-bento">
@@ -394,7 +381,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
         <ul>
           <li>Teach the VLSI design flow through hands-on workshops</li>
           <li>Run student projects that go beyond coursework</li>
-          <li>Connect members with mentors, alumni and industry</li>
+          <li>Connect members with mentors and industry</li>
         </ul>
       </div></div></div>
     </div>
@@ -487,18 +474,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
   </div>
 </section>
 
-<!-- ALUMNI -->
-<section id="alumni" style="background:#030303;border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Alumni</span>
-      <h2 class="reveal" style="--d:.06s">From our club to the <span class="hl">industry</span></h2>
-      <p class="reveal" style="--d:.12s">SCC alumni now design, verify and ship chips across the Semiconductor industry and in graduate research.</p>
-    </div>
-    <div class="alumni-grid" id="alumniGrid"></div>
-  </div>
-</section>
-
 <!-- EVENTS -->
 <section id="events">
   <div class="wrap">
@@ -525,7 +500,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
       </div></div></article>
       <article class="ecard reveal" style="--d:.08s"><div class="bezel"><div class="core">
         <div class="date"><b>12</b><span>Mar</span></div>
-        <div><span class="pill non">Alumni meet</span><h4>Fireside with SCC Alumni</h4><p>Ask alumni about internships, higher studies and how to build a career in Semiconductor.</p>
+        <div><span class="pill non">Meetup</span><h4>Career Fireside</h4><p>Ask seniors and mentors about internships, higher studies and how to build a career in semiconductors.</p>
         <div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>5:30 PM</span><span><svg class="icon"><use href="#i-pin"/></svg>Online and on campus</span></div></div>
       </div></div></article>
     </div>
@@ -597,7 +572,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
       </div>
       <div class="f-links">
         <div><h5>Explore</h5><a href="#about">About</a><a href="#domains">Domains</a><a href="#team">Team</a></div>
-        <div><h5>Community</h5><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#contact">Contact</a></div>
+        <div><h5>Community</h5><a href="#events">Events</a><a href="#contact">Contact</a></div>
         <div><h5>Follow</h5><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a></div>
       </div>
     </div>
@@ -622,12 +597,6 @@ const BOARD = [
   {n:'Lokesh', r:'Vice Analog Lead', b:'3rd year'},
   {n:'Thanmayee', r:'Digital Lead', b:'3rd year'},
   {n:'Rahul', r:'Vice Digital Lead', b:'2nd year'}
-];
-const ALUMNI = [
-  {n:'Neha Pai', y:'Batch of 2022', w:'RTL Design Engineer', q:'SCC is where I wrote my first Verilog. The study circles made the jump to industry far less scary.'},
-  {n:'Varun Hegde', y:'Batch of 2021', w:'Verification Engineer', q:'Our hackathon taught me more about debugging than any lab did.'},
-  {n:'Sneha Joshi', y:'Batch of 2023', w:'MS in Microelectronics', q:'Club projects were the strongest part of my grad school application.'},
-  {n:'Arjun Prabhu', y:'Batch of 2020', w:'Physical Design Engineer', q:'Mentors from the club introduced me to the full flow, from netlist to layout.'}
 ];
 const MARQUEE = ['Verilog','SystemVerilog','RTL Design','Verification','Physical Design','Analog Design','FPGA','RISC-V','Static Timing','Tape-out','EDA Tools','Embedded'];
 
@@ -660,14 +629,6 @@ function personCard(p, i){
 }
 $('#mentors').innerHTML = MENTORS.map(personCard).join('');
 $('#board').innerHTML = BOARD.map(personCard).join('');
-
-/* alumni cards */
-$('#alumniGrid').innerHTML = ALUMNI.map((a,i)=>`
-  <article class="acard reveal" style="--d:${i*0.08}s"><div class="bezel"><div class="core">
-    <div class="head"><div class="av" aria-hidden="true">${initials(a.n)}</div><div><h4>${a.n}</h4><small>${a.y}</small></div></div>
-    <div class="where">${a.w}</div>
-    <q>&ldquo;${a.q}&rdquo;</q>
-  </div></div></article>`).join('');
 
 /* chip pins */
 (function(){
@@ -709,7 +670,7 @@ $('#alumniGrid').innerHTML = ALUMNI.map((a,i)=>`
 (function(){
   const links = [...document.querySelectorAll('.nav-links a')];
   const map = new Map(links.map(a=>[a.dataset.spy, a]));
-  const ids = ['home','about','domains','team','alumni','events','contact'];
+  const ids = ['home','about','domains','team','events','contact'];
   const io = new IntersectionObserver(es=>{
     es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const l = map.get(e.target.id); if(l) l.classList.add('active'); } });
   }, {rootMargin:'-45% 0px -50% 0px'});
