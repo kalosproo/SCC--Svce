@@ -260,4 +260,612 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#030303}
 
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
-.js .
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .track,.chip-art,.pin-trace{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-rtl" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol>
+    <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></symbol>
+    <symbol id="i-fpga" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 5v14M15 5v14M5 9h14M5 15h14"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1 10-10-3-3L5 16zM14 6l3 3"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4zM17 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 5M18 15c2 .6 3 2.200 3 5"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path d="m5 7 2 2 3-3M13 8h6M5 14l2 2 3-3M13 15h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.500 6-11a6 6 0 1 0-12 0c0 5.500 6 11 6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M5 9v10M5 5.500v.01M10 19V9M10 13c0-2.500 1.500-4 3.500-4S17 10.500 17 13v6"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.200-4-2-6-2.500M15 21v-3.200c0-1 .1-1.500-.5-2.100 2.700-.3 5.500-1.300 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.300 4.300 0 0 0-.1-3.200s-1-.3-3.300 1.300a11.400 11.400 0 0 0-6 0C7 3 6 3.300 6 3.300a4.300 4.300 0 0 0-.1 3.200A4.600 4.600 0 0 0 4.600 9.700c0 4.600 2.800 5.700 5.500 6-.6.600-.6 1.200-.5 2.100V21"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><circle cx="12" cy="12" r="3.500"/><path d="M17 7v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12v.01"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  </defs>
+</svg>
+
+<!-- Navigation -->
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="#home" class="logo" aria-label="SCC home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="16" height="16" rx="3.500"/><path d="M13 4v4M19 4v4M13 24v4M19 24v4M4 13h4M4 19h4M24 13h4M24 19h4"/><path d="M19.500 13.200c-.5-.8-1.900-1.200-3.200-1.200-1.800 0-3 .8-3 2 0 3.200 6.500 1.200 6.500 4.300 0 1.200-1.300 2-3.200 2-1.400 0-2.700-.5-3.300-1.300" stroke-width="1.600"/></svg>
+      <span><b>SCC</b><small>Semiconductor Club</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" data-spy="home">Home</a></li>
+      <li><a href="#about" data-spy="about">About</a></li>
+      <li><a href="#domains" data-spy="domains">Domains</a></li>
+      <li><a href="#team" data-spy="team">Team</a></li>
+      <li><a href="#events" data-spy="events">Events</a></li>
+      <li><a href="#contact" data-spy="contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary btn-sm nav-cta">Join SCC <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </nav>
+  <div class="menu" id="menu" aria-hidden="true">
+    <a class="m-link" href="#home" style="transition-delay:.05s">Home</a>
+    <a class="m-link" href="#about" style="transition-delay:.1s">About</a>
+    <a class="m-link" href="#domains" style="transition-delay:.15s">Domains</a>
+    <a class="m-link" href="#team" style="transition-delay:.2s">Team</a>
+    <a class="m-link" href="#events" style="transition-delay:.3s">Events</a>
+    <a class="m-link" href="#contact" style="transition-delay:.35s">Contact</a>
+    <a class="btn btn-primary m-link-btn" href="#contact">Join SCC <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+  </div>
+</header>
+
+<div class="cursor-ring" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<main>
+<!-- HERO -->
+<section class="hero" id="home" style="padding-top:130px">
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal"><i></i>Semiconductor Club &middot; SVCE-Tirupati</span>
+      <h1 class="reveal" style="--d:.08s">Where Students Become <span class="hl">Chip Designers</span></h1>
+      <p class="lead reveal" style="--d:.16s">We are a community of students at Sri Venkateswara College of Engineering who design, verify and ship silicon. From RTL to layout, we learn by building real chips together.</p>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a href="#contact" class="btn btn-primary">Join the club <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+        <a href="#domains" class="btn btn-light">Explore domains <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="stats reveal" style="--d:.32s">
+        <div class="stat"><b data-count="150">0</b><span>Members</span></div>
+        <div class="stat"><b data-count="9">0</b><span>Domains</span></div>
+        <div class="stat"><b data-count="40">0</b><span>Workshops</span></div>
+        <div class="stat"><b data-count="25">0</b><span>Projects built</span></div>
+      </div>
+    </div>
+    <div class="chip-art reveal" style="--d:.2s" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <g id="pins" stroke="#DDFF00" stroke-width="1.500"></g>
+        <rect x="108" y="108" width="184" height="184" rx="26" fill="#050505" stroke="#DDFF00" stroke-width="2"/>
+        <rect x="126" y="126" width="148" height="148" rx="16" stroke="#DDFF00" stroke-opacity=".28"/>
+        <path d="M126 170h40v-28M274 230h-40v28M170 274v-34h30M230 126v34h-30" stroke="#DDFF00" stroke-opacity=".4"/>
+        <text x="200" y="208" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="50" fill="#DDFF00">SCC</text>
+        <text x="200" y="232" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="8.500" letter-spacing="3.400" fill="#7D7F78">Semiconductor</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="eyebrow reveal">About us</span>
+      <h2 class="reveal" style="--d:.06s">A club that treats <span class="hl">silicon</span> as a team sport</h2>
+      <p class="reveal" style="--d:.12s">SCC, the Semiconductor Club of Sri Venkateswara College of Engineering, is a student-run community for anyone curious about how chips are imagined, designed and built. We started with a handful of VLSI enthusiasts and a shared wish: make chip design approachable for undergraduates.</p>
+      <p class="reveal" style="--d:.18s"><strong>We learn by doing.</strong> Weekly study circles, hands-on workshops with industry-standard flows, and student-led projects take members from logic gates to full design flows, with mentors from faculty and industry guiding each step.</p>
+      <p class="reveal" style="--d:.24s">Whether you code in Verilog, love analog circuits, design posters or run events, there is a place for you here.</p>
+    </div>
+    <div class="about-bento">
+      <div class="reveal" style="--d:.1s"><div class="bezel"><div class="core fact"><svg class="icon"><use href="#i-users"/></svg><h3>150+</h3><p>Students across all years and branches</p></div></div></div>
+      <div class="reveal" style="--d:.18s"><div class="bezel"><div class="core fact"><svg class="icon"><use href="#i-chip"/></svg><h3>9</h3><p>Technical and non-technical domains</p></div></div></div>
+      <div class="wide reveal" style="--d:.26s"><div class="bezel"><div class="core fact"><svg class="icon"><use href="#i-layout"/></svg><h3>RTL &rarr; GDSII</h3><p>Our learning path covers the whole chip design flow, from the first line of Verilog to a finished layout.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section id="vision" style="padding-top:0">
+  <div class="wrap">
+    <div class="vm">
+      <div class="reveal"><div class="bezel"><div class="core">
+        <div class="tag"><span class="ic"><svg class="icon"><use href="#i-eye"/></svg></span>Our vision</div>
+        <h3>An India where every engineering campus designs chips.</h3>
+        <p>We want chip design to be a mainstream undergraduate pursuit, producing engineers who can contribute to the country&rsquo;s growing Semiconductor ecosystem from day one.</p>
+      </div></div></div>
+      <div class="reveal" style="--d:.12s"><div class="bezel"><div class="core">
+        <div class="tag"><span class="ic"><svg class="icon"><use href="#i-flag"/></svg></span>Our mission</div>
+        <h3>Build skills, projects and a community around silicon.</h3>
+        <ul>
+          <li>Teach the VLSI design flow through hands-on workshops</li>
+          <li>Run student projects that go beyond coursework</li>
+          <li>Connect members with mentors and industry</li>
+        </ul>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section id="domains" style="background:#030303;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Domains</span>
+      <h2 class="reveal" style="--d:.06s">Pick your lane. <span class="hl">Build</span> across all of them.</h2>
+      <p class="reveal" style="--d:.12s">SCC is organised into technical groups that cover the chip design flow, and non-technical groups that keep the community running.</p>
+    </div>
+
+    <div class="group-label reveal"><span class="pill tech">Technical</span><h3>Design the silicon</h3></div>
+    <div class="dgrid">
+      <div class="d-7 reveal"><div class="bezel dcard"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-rtl"/></svg></span><span class="num">01</span></div>
+        <h4>Digital Design &amp; RTL</h4>
+        <p>Model logic in Verilog and SystemVerilog, simulate it and synthesise it. This is the foundation for everything else in the club.</p>
+        <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>Synthesis</span><span>Timing</span></div>
+      </div></div></div>
+      <div class="d-5 reveal" style="--d:.08s"><div class="bezel dcard"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-verify"/></svg></span><span class="num">02</span></div>
+        <h4>Design Verification</h4>
+        <p>Write testbenches and constrained-random tests that prove a design works before it ever reaches silicon.</p>
+        <div class="tags"><span>UVM</span><span>Assertions</span><span>Coverage</span></div>
+      </div></div></div>
+      <div class="d-4 reveal"><div class="bezel dcard"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-layout"/></svg></span><span class="num">03</span></div>
+        <h4>Physical Design</h4>
+        <p>Take a netlist through floorplanning, placement, routing and signoff to a manufacturable layout.</p>
+        <div class="tags"><span>Open-source EDA</span><span>STA</span><span>GDSII</span></div>
+      </div></div></div>
+      <div class="d-4 reveal" style="--d:.08s"><div class="bezel dcard"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-wave"/></svg></span><span class="num">04</span></div>
+        <h4>Analog &amp; Mixed-Signal</h4>
+        <p>Design amplifiers, references and data converters, and learn why transistor-level thinking still matters.</p>
+        <div class="tags"><span>SPICE</span><span>Op-amps</span><span>ADC / DAC</span></div>
+      </div></div></div>
+      <div class="d-4 reveal" style="--d:.16s"><div class="bezel dcard"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-fpga"/></svg></span><span class="num">05</span></div>
+        <h4>FPGA &amp; Embedded</h4>
+        <p>Prototype designs on real hardware and connect them to firmware, sensors and the physical world.</p>
+        <div class="tags"><span>FPGA boards</span><span>C / C++</span><span>RISC-V</span></div>
+      </div></div></div>
+    </div>
+
+    <div class="group-label reveal"><span class="pill non">Non-technical</span><h3>Run the community</h3></div>
+    <div class="dgrid">
+      <div class="d-3 reveal"><div class="bezel dcard alt"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-pen"/></svg></span><span class="num">06</span></div>
+        <h4>Design &amp; Media</h4>
+        <p>Posters, motion, photography and the visual identity of every SCC event.</p>
+      </div></div></div>
+      <div class="d-3 reveal" style="--d:.07s"><div class="bezel dcard alt"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-mega"/></svg></span><span class="num">07</span></div>
+        <h4>Content &amp; Outreach</h4>
+        <p>Newsletters, social media and technical writing that explain chips to everyone.</p>
+      </div></div></div>
+      <div class="d-3 reveal" style="--d:.14s"><div class="bezel dcard alt"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-tasks"/></svg></span><span class="num">08</span></div>
+        <h4>Events &amp; Operations</h4>
+        <p>Logistics, scheduling and on-ground execution for workshops and hackathons.</p>
+      </div></div></div>
+      <div class="d-3 reveal" style="--d:.21s"><div class="bezel dcard alt"><div class="core">
+        <div class="top"><span class="ic"><svg class="icon"><use href="#i-users"/></svg></span><span class="num">09</span></div>
+        <h4>Sponsorship &amp; PR</h4>
+        <p>Building relationships with companies, speakers and partner communities.</p>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">The team</span>
+      <h2 class="reveal" style="--d:.06s">The people behind <span class="hl">SCC</span></h2>
+      <p class="reveal" style="--d:.12s">Faculty and industry mentors guide us. A student board runs the club day to day.</p>
+    </div>
+
+    <div class="group-label reveal"><span class="pill tech">Guidance &amp; Institutional Support</span><h3>Our patrons</h3></div>
+    <div class="team-grid mentors" id="guidance"></div>
+
+    <div class="group-label reveal"><span class="pill tech">Mentors</span><h3>Guiding the club</h3></div>
+    <div class="team-grid mentors" id="mentors"></div>
+
+    <div class="group-label reveal"><span class="pill tech">Board</span><h3>Student board</h3></div>
+    <div class="team-grid" id="board"></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Events</span>
+      <h2 class="reveal" style="--d:.06s">Workshops, talks and <span class="hl">hackathons</span></h2>
+      <p class="reveal" style="--d:.12s">Come to one event and you will probably end up at the next five.</p>
+    </div>
+    <div class="events">
+      <article class="ecard reveal"><div class="bezel"><div class="core">
+        <div class="date"><b>14</b><span>Jan</span></div>
+        <div><span class="pill tech">Workshop</span><h4>Verilog from Zero</h4><p>A beginner-friendly, laptop-in-hand introduction to writing and simulating your first digital design.</p>
+        <div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>5:00 PM onwards</span><span><svg class="icon"><use href="#i-pin"/></svg>SVCE-Tirupati</span></div></div>
+      </div></div></article>
+      <article class="ecard reveal" style="--d:.08s"><div class="bezel"><div class="core">
+        <div class="date"><b>05</b><span>Feb</span></div>
+        <div><span class="pill non">Talk</span><h4>Inside a Tape-out</h4><p>An industry speaker walks through what really happens between finished RTL and a chip in the lab.</p>
+        <div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>6:00 PM</span><span><svg class="icon"><use href="#i-pin"/></svg>Seminar hall</span></div></div>
+      </div></div></article>
+      <article class="ecard reveal"><div class="bezel"><div class="core">
+        <div class="date"><b>21</b><span>Feb</span></div>
+        <div><span class="pill tech">Hackathon</span><h4>ChipQuest: 24-hour Design Sprint</h4><p>Teams design, verify and demo a small digital block against a surprise problem statement.</p>
+        <div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>24 hours</span><span><svg class="icon"><use href="#i-users"/></svg>Teams of 3 to 4</span></div></div>
+      </div></div></article>
+      <article class="ecard reveal" style="--d:.08s"><div class="bezel"><div class="core">
+        <div class="date"><b>12</b><span>Mar</span></div>
+        <div><span class="pill non">Meetup</span><h4>Career Fireside</h4><p>Ask seniors and mentors about internships, higher studies and how to build a career in semiconductors.</p>
+        <div class="meta"><span><svg class="icon"><use href="#i-clock"/></svg>5:30 PM</span><span><svg class="icon"><use href="#i-pin"/></svg>Online and on campus</span></div></div>
+      </div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal"><div class="bezel band"><div class="core">
+      <span class="eyebrow">Recruitments open</span>
+      <h2>Ready to put your name on a <span class="hl">chip</span>?</h2>
+      <p>No prior VLSI experience needed. Curiosity and a few hours a week are enough.</p>
+      <a href="#contact" class="btn btn-primary">Get in touch <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow reveal">Contact</span>
+      <h2 class="reveal" style="--d:.06s">Let&rsquo;s build something on <span class="hl">silicon</span></h2>
+      <p class="reveal" style="--d:.12s">Questions about joining, collaborating or sponsoring? Send us a note and a member of the board will reply.</p>
+      <ul class="c-list reveal" style="--d:.18s">
+        <li><span class="ic"><svg class="icon"><use href="#i-mail"/></svg></span><div><small>Email</small><a class="v" id="mailLink" href="mailto:scc@gmail.com">scc@gmail.com</a></div></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-pin"/></svg></span><div><small>Find us</small><span class="v">Sri Venkateswara College of Engineering, Tirupati, Andhra Pradesh</span></div></li>
+      </ul>
+      <div class="socials reveal" style="--d:.24s">
+        <a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg class="icon"><use href="#i-gh"/></svg></a>
+        <a href="#" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <form id="contactForm" class="reveal" style="--d:.1s" novalidate>
+      <div class="bezel"><div class="core">
+        <div class="fields">
+          <div class="row2">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><div class="err">Please enter your name.</div></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><div class="err">Please enter a valid email.</div></div>
+          </div>
+          <div class="field"><label for="f-topic">I&rsquo;m interested in</label>
+            <select id="f-topic" name="topic"><option>Joining SCC</option><option>Collaborating with the club</option><option>Sponsorship or partnerships</option><option>Speaking at an event</option><option>Something else</option></select></div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us a little about yourself or your idea" required></textarea><div class="err">Please write a short message.</div></div>
+          <button class="btn btn-primary" type="submit">Send message <span class="dot"><svg class="icon"><use href="#i-arrow"/></svg></span></button>
+        </div>
+        <div class="form-ok" role="status" aria-live="polite">
+          <svg class="icon"><use href="#i-check"/></svg>
+          <h4>Your email app should be open</h4>
+          <p>Send the drafted message and we will get back to you soon.</p>
+        </div>
+      </div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="#home" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="16" height="16" rx="3.500"/><path d="M13 4v4M19 4v4M13 24v4M19 24v4M4 13h4M4 19h4M24 13h4M24 19h4"/><path d="M19.500 13.200c-.5-.8-1.900-1.200-3.200-1.200-1.800 0-3 .8-3 2 0 3.200 6.500 1.200 6.500 4.300 0 1.200-1.300 2-3.200 2-1.400 0-2.700-.5-3.300-1.300" stroke-width="1.600"/></svg>
+          <span><b>SCC</b><small>Semiconductor Club</small></span>
+        </a>
+        <p>A student chip design and VLSI community at Sri Venkateswara College of Engineering, Tirupati.</p>
+      </div>
+      <div class="f-links">
+        <div><h5>Explore</h5><a href="#about">About</a><a href="#domains">Domains</a><a href="#team">Team</a></div>
+        <div><h5>Community</h5><a href="#events">Events</a><a href="#contact">Contact</a></div>
+        <div><h5>Follow</h5><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a></div>
+      </div>
+    </div>
+    <div class="f-bot"><span>&copy; <span id="yr">2026</span> SCC &middot; Semiconductor Club, SVCE Tirupati</span><span>Designed &amp; built by <a href="https://github.com/kalosproo" target="_blank" rel="noopener noreferrer" style="color:var(--lime);font-weight:500">kalospro</a></span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+/* ---------- CONFIG: edit these ---------- */
+const CONFIG = { email: 'scc@example.com' };
+
+/* ---------- Content data (placeholders; replace with real people) ---------- */
+const GUIDANCE = [
+  {n:'Dr. D. Srinivasulu Reddy', i:'DS', r:'HOD, ECE', b:'Sri Venkateswara College of Engineering'},
+  {n:'Dr. C. Chandrasekhar', i:'CC', r:'R&D Head', b:'Sri Venkateswara College of Engineering'}
+];
+const MENTORS = [
+  {n:'Kartheek K', r:'Faculty Coordinator', b:'Guides the club\u2019s activities and academic direction.'},
+  {n:'Jaysyam', r:'Faculty Treasurer', b:'Oversees the club\u2019s finances and resources.'}
+];
+const BOARD = [
+  {n:'Chetan', r:'President & Analog Lead', b:'3rd year'},
+  {n:'Thrishanth', r:'Vice President', b:'2nd year'},
+  {n:'Bhavana', r:'Student Treasurer', b:'2nd year'},
+  {n:'Jahnavi', r:'Vice Social Head', b:''},
+  {n:'Lokesh', r:'Vice Analog Lead', b:'3rd year'},
+  {n:'Thanmayee', r:'Digital Lead', b:'3rd year'},
+  {n:'Rahul', r:'Vice Digital Lead', b:'2nd year'}
+];
+const MARQUEE = ['Verilog','SystemVerilog','RTL Design','Verification','Physical Design','Analog Design','FPGA','RISC-V','Static Timing','Tape-out','EDA Tools','Embedded'];
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const initials = n => n.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
+const icon = id => `<svg class="icon"><use href="#${id}"/></svg>`;
+
+/* build marquee (duplicated for seamless loop) */
+(function(){
+  const html = MARQUEE.map(t=>`<span>${t}</span>`).join('');
+  $('#track').innerHTML = html + html;
+})();
+
+/* build team cards */
+function personCard(p, i){
+  return `<article class="pcard reveal" style="--d:${(i%3)*0.08}s"><div class="bezel"><div class="core">
+    <div class="banner"></div>
+    <div class="pbody">
+      <div class="avatar" aria-hidden="true">${p.i||initials(p.n)}</div>
+      <h4>${p.n}</h4>
+      <div class="role">${p.r}</div>
+      ${p.b ? `<p class="bio">${p.b}</p>` : ''}
+      <div class="socials">
+        <a href="#" aria-label="${p.n} on LinkedIn">${icon('i-in')}</a>
+        <a href="#" aria-label="${p.n} on GitHub">${icon('i-gh')}</a>
+        <a href="#" aria-label="${p.n} on Instagram">${icon('i-ig')}</a>
+      </div>
+    </div></div></div></article>`;
+}
+$('#guidance').innerHTML = GUIDANCE.map(personCard).join('');
+$('#mentors').innerHTML = MENTORS.map(personCard).join('');
+$('#board').innerHTML = BOARD.map(personCard).join('');
+
+/* chip pins */
+(function(){
+  const g = $('#pins'); let out = '';
+  for(let i=0;i<8;i++){
+    const o = 132 + i*19.5;
+    // top, bottom, left, right
+    out += `<path d="M${o} 108V${64-(i%3)*10}" opacity=".85"/><circle cx="${o}" cy="${64-(i%3)*10}" r="3" fill="#DDFF00"/>`;
+    out += `<path class="pin-trace" d="M${o} 292V${336+(i%3)*10}" opacity=".6"/><circle cx="${o}" cy="${336+(i%3)*10}" r="3" fill="#DDFF00"/>`;
+    out += `<path class="pin-trace" d="M108 ${o}H${64-(i%3)*10}" opacity=".6"/><circle cx="${64-(i%3)*10}" cy="${o}" r="3" fill="#DDFF00"/>`;
+    out += `<path d="M292 ${o}H${336+(i%3)*10}" opacity=".85"/><circle cx="${336+(i%3)*10}" cy="${o}" r="3" fill="#DDFF00"/>`;
+  }
+  g.innerHTML = out;
+})();
+
+/* mobile menu */
+(function(){
+  const b = $('.burger'), m = $('#menu');
+  const set = open => {
+    b.setAttribute('aria-expanded', open); m.classList.toggle('open', open);
+    m.setAttribute('aria-hidden', !open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  b.addEventListener('click', ()=> set(b.getAttribute('aria-expanded') !== 'true'));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>set(false)));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') set(false); });
+  matchMedia('(min-width:1121px)').addEventListener('change', e=>{ if(e.matches) set(false); });
+})();
+
+/* scroll reveal */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* active nav link (scroll spy) */
+(function(){
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const map = new Map(links.map(a=>[a.dataset.spy, a]));
+  const ids = ['home','about','domains','team','events','contact'];
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const l = map.get(e.target.id); if(l) l.classList.add('active'); } });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(id=>{ const el = document.getElementById(id); if(el) io.observe(el); });
+})();
+
+/* count-up stats */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = +el.dataset.count, suffix = target >= 25 ? '<em>+</em>' : '';
+    if(reduce){ el.innerHTML = target + suffix; return; }
+    const io = new IntersectionObserver(([e])=>{
+      if(!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const tick = t => { const k = Math.min(1,(t-t0)/dur), v = Math.round(target*(1-Math.pow(1-k,3))); el.innerHTML = v + (k===1?suffix:''); if(k<1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, {threshold:.6});
+    io.observe(el);
+  });
+})();
+
+/* contact form: validates, then opens the visitor's email app with the message drafted */
+(function(){
+  const form = $('#contactForm');
+  $('#mailLink').href = 'mailto:' + CONFIG.email; $('#mailLink').textContent = CONFIG.email;
+  const check = (id, test) => { const f = $(id).closest('.field'); const ok = test($(id).value.trim()); f.classList.toggle('bad', !ok); return ok; };
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const ok = [check('#f-name', v=>v.length>1), check('#f-email', v=>/^\S+@\S+\.\S+$/.test(v)), check('#f-msg', v=>v.length>4)].every(Boolean);
+    if(!ok) return;
+    const name = $('#f-name').value.trim(), email = $('#f-email').value.trim(), topic = $('#f-topic').value, msg = $('#f-msg').value.trim();
+    const subject = encodeURIComponent('[SCC website] ' + topic);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterest: ${topic}\n\n${msg}`);
+    form.classList.add('sent');
+    window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+  });
+  form.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input', ()=>i.closest('.field').classList.remove('bad')));
+})();
+
+/* ---------- cursor interactivity (fine pointers only) ---------- */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ring = $('.cursor-ring'), dot = $('.cursor-dot'), canvas = $('#circuit'), chip = $('.chip-art svg');
+  const hasAnime = typeof anime !== 'undefined';
+  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my, px = 0, py = 0, cx = 0, cy = 0;
+  const HOT = 'a,button,.btn,.burger,select,label,input,textarea';
+
+  addEventListener('mousemove', e=>{
+    mx = e.clientX; my = e.clientY;
+    document.body.classList.add('has-cursor');
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    ring.classList.toggle('on', !!e.target.closest(HOT));
+    // card spotlight
+    const core = e.target.closest('.core');
+    if(core){ const r = core.getBoundingClientRect(); core.style.setProperty('--mx',(e.clientX-r.left)+'px'); core.style.setProperty('--my',(e.clientY-r.top)+'px'); }
+    // hero circuit glow + chip parallax
+    const cr = canvas.getBoundingClientRect();
+    window.__heroMouse = {x:e.clientX-cr.left, y:e.clientY-cr.top};
+    px = (e.clientX/innerWidth - .5) * -26; py = (e.clientY/innerHeight - .5) * -26;
+  }, {passive:true});
+  document.addEventListener('mouseleave', ()=>{ document.body.classList.remove('has-cursor'); window.__heroMouse = null; });
+  addEventListener('mousedown', e=>{
+    ring.classList.add('down');
+    if(!hasAnime) return;
+    const r = document.createElement('div'); r.className = 'ripple'; r.style.left = e.clientX+'px'; r.style.top = e.clientY+'px';
+    document.body.appendChild(r);
+    anime({targets:r, scale:[.2,1.6], opacity:[.7,0], duration:700, easing:'easeOutExpo', complete:()=>r.remove()});
+  });
+  addEventListener('mouseup', ()=>ring.classList.remove('down'));
+
+  // follow loop: ring lags behind the dot, chip drifts with the cursor
+  (function loop(){
+    rx += (mx-rx)*.16; ry += (my-ry)*.16;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    if(chip){ cx += (px-cx)*.08; cy += (py-cy)*.08; chip.style.transform = `translate3d(${cx}px,${cy}px,0) rotateY(${cx*-.35}deg) rotateX(${cy*.35}deg)`; }
+    requestAnimationFrame(loop);
+  })();
+
+  // magnetic buttons (not the ones inside the mobile menu)
+  document.querySelectorAll('.btn:not(.menu .btn)').forEach(b=>{
+    b.classList.add('mag');
+    const s = {x:0,y:0}, set = ()=>{ b.style.transform = `translate(${s.x}px,${s.y}px)`; };
+    b.addEventListener('mousemove', e=>{
+      const r = b.getBoundingClientRect();
+      s.x = (e.clientX-(r.left+r.width/2))*.28; s.y = (e.clientY-(r.top+r.height/2))*.4;
+      if(hasAnime) anime.remove(s); set();
+    });
+    b.addEventListener('mouseleave', ()=>{
+      if(hasAnime) anime({targets:s, x:0, y:0, duration:900, easing:'easeOutElastic(1,.5)', update:set});
+      else { s.x = s.y = 0; set(); }
+    });
+  });
+})();
+
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- hero circuit background ---------- */
+(function(){
+  const c = $('#circuit'); if(!c) return;
+  const ctx = c.getContext('2d'); const G = 44;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, paths = [], pulses = [], running = false, last = 0;
+
+  function build(){
+    paths = []; pulses = [];
+    const cols = Math.ceil(w/G), rows = Math.ceil(h/G), n = Math.round(cols*rows/13);
+    for(let i=0;i<n;i++){
+      let x = Math.floor(Math.random()*cols)*G, y = Math.floor(Math.random()*rows)*G, dir = Math.random()<.5?0:1;
+      const pts = [[x,y]], steps = 3 + Math.floor(Math.random()*5);
+      for(let s=0;s<steps;s++){
+        const len = (1+Math.floor(Math.random()*4))*G*(Math.random()<.5?-1:1);
+        if(dir===0) x += len; else y += len;
+        x = Math.max(0,Math.min(w,x)); y = Math.max(0,Math.min(h,y));
+        pts.push([x,y]); dir = 1-dir;
+      }
+      let L = 0; const seg = [];
+      for(let k=1;k<pts.length;k++){ const d = Math.abs(pts[k][0]-pts[k-1][0]) + Math.abs(pts[k][1]-pts[k-1][1]); seg.push(d); L += d; }
+      if(L>0) paths.push({p:pts, seg, L});
+    }
+    const pc = Math.min(18, paths.length);
+    for(let i=0;i<pc;i++) pulses.push({path:paths[Math.floor(Math.random()*paths.length)], d:0, v:.05+Math.random()*.08, t:Math.random()});
+  }
+  function at(o,t){
+    let d = t*o.L;
+    for(let i=0;i<o.seg.length;i++){
+      if(d<=o.seg[i]){ const a=o.p[i], b=o.p[i+1], k=o.seg[i]?d/o.seg[i]:0; return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k]; }
+      d -= o.seg[i];
+    }
+    return o.p[o.p.length-1];
+  }
+  function draw(dt){
+    ctx.clearRect(0,0,w,h); ctx.lineWidth = 1;
+    paths.forEach(o=>{
+      ctx.strokeStyle = 'rgba(221,255,0,.08)'; ctx.beginPath();
+      o.p.forEach((q,i)=> i ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.stroke();
+      ctx.fillStyle = 'rgba(221,255,0,.2)';
+      [o.p[0], o.p[o.p.length-1]].forEach(q=>{ ctx.beginPath(); ctx.arc(q[0],q[1],2.2,0,6.283); ctx.fill(); });
+    });
+    const m = window.__heroMouse;
+    if(m && m.x >= 0 && m.x <= w && m.y >= 0 && m.y <= h){
+      const gl = ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,190);
+      gl.addColorStop(0,'rgba(221,255,0,.2)'); gl.addColorStop(1,'rgba(221,255,0,0)');
+      ctx.fillStyle = gl; ctx.fillRect(m.x-190,m.y-190,380,380);
+    }
+    if(reduce) return;
+    pulses.forEach(p=>{
+      p.t += p.v*dt/p.path.L;
+      if(p.t>1){ p.t = 0; p.path = paths[Math.floor(Math.random()*paths.length)]; }
+      const [x,y] = at(p.path,p.t), g = ctx.createRadialGradient(x,y,0,x,y,13);
+      g.addColorStop(0,'rgba(221,255,0,.95)'); g.addColorStop(1,'rgba(221,255,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,13,0,6.283); ctx.fill();
+    });
+  }
+  function loop(t){ if(!running) return; draw(Math.min(50, t-last)); last = t; requestAnimationFrame(loop); }
+  function resize(){
+    const dpr = Math.min(devicePixelRatio||1, 2), r = c.parentElement.getBoundingClientRect();
+    w = r.width; h = r.height; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    build(); draw(0);
+  }
+  resize();
+  let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(resize, 200); });
+  if(!reduce && 'IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>{
+      if(e.isIntersecting && !running){ running = true; last = performance.now(); requestAnimationFrame(loop); }
+      else if(!e.isIntersecting){ running = false; }
+    }).observe(c.parentElement);
+  }
+})();
+</script>
+</body>
+</html>
